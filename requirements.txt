@@ -1,0 +1,7 @@
+# AWS Secure Network Architecture Lab
+# No external dependencies — uses Python standard library only
+# Python 3.8+ required
+#
+# For Terraform deployment:
+#   terraform >= 1.5.0
+#   aws provider ~> 5.0

@@ -1,0 +1,192 @@
+[
+  {
+    "type": "HIGH_RISK_API",
+    "severity": "CRITICAL",
+    "time": "2024-04-15T10:12:00Z",
+    "api": "StopLogging",
+    "service": "CloudTrail",
+    "user": "compromised-user",
+    "src_ip": "185.220.101.47",
+    "detail": "CloudTrail logging disabled \u2014 StopLogging called by compromised-user from 185.220.101.47",
+    "params": {}
+  },
+  {
+    "type": "HIGH_RISK_API",
+    "severity": "CRITICAL",
+    "time": "2024-04-15T10:13:30Z",
+    "api": "CreateUser",
+    "service": "IAM",
+    "user": "compromised-user",
+    "src_ip": "185.220.101.47",
+    "detail": "New IAM user created \u2014 CreateUser called by compromised-user from 185.220.101.47",
+    "params": {
+      "userName": "backdoor-admin"
+    }
+  },
+  {
+    "type": "HIGH_RISK_API",
+    "severity": "CRITICAL",
+    "time": "2024-04-15T10:14:00Z",
+    "api": "AttachUserPolicy",
+    "service": "IAM",
+    "user": "compromised-user",
+    "src_ip": "185.220.101.47",
+    "detail": "Policy attached directly to user \u2014 AttachUserPolicy called by compromised-user from 185.220.101.47",
+    "params": {
+      "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess",
+      "userName": "backdoor-admin"
+    }
+  },
+  {
+    "type": "HIGH_RISK_API",
+    "severity": "HIGH",
+    "time": "2024-04-15T10:15:00Z",
+    "api": "AuthorizeSecurityGroupIngress",
+    "service": "EC2",
+    "user": "compromised-user",
+    "src_ip": "185.220.101.47",
+    "detail": "Inbound rule added to security group \u2014 AuthorizeSecurityGroupIngress called by compromised-user from 185.220.101.47",
+    "params": {
+      "groupId": "sg-abc123",
+      "fromPort": 22,
+      "toPort": 22,
+      "cidrIp": "0.0.0.0/0"
+    }
+  },
+  {
+    "type": "HIGH_RISK_API",
+    "severity": "CRITICAL",
+    "time": "2024-04-15T11:00:00Z",
+    "api": "ConsoleLogin",
+    "service": "STS",
+    "user": "N/A",
+    "src_ip": "203.0.113.50",
+    "detail": "Root account console login \u2014 ConsoleLogin called by N/A from 203.0.113.50",
+    "params": {}
+  },
+  {
+    "type": "HIGH_RISK_API",
+    "severity": "CRITICAL",
+    "time": "2024-04-15T12:00:00Z",
+    "api": "ConsoleLogin",
+    "service": "STS",
+    "user": "admin",
+    "src_ip": "45.33.32.156",
+    "detail": "Root account console login \u2014 ConsoleLogin called by admin from 45.33.32.156",
+    "params": {}
+  },
+  {
+    "type": "HIGH_RISK_API",
+    "severity": "CRITICAL",
+    "time": "2024-04-15T12:00:15Z",
+    "api": "ConsoleLogin",
+    "service": "STS",
+    "user": "admin",
+    "src_ip": "45.33.32.156",
+    "detail": "Root account console login \u2014 ConsoleLogin called by admin from 45.33.32.156",
+    "params": {}
+  },
+  {
+    "type": "HIGH_RISK_API",
+    "severity": "CRITICAL",
+    "time": "2024-04-15T12:00:30Z",
+    "api": "ConsoleLogin",
+    "service": "STS",
+    "user": "admin",
+    "src_ip": "45.33.32.156",
+    "detail": "Root account console login \u2014 ConsoleLogin called by admin from 45.33.32.156",
+    "params": {}
+  },
+  {
+    "type": "HIGH_RISK_API",
+    "severity": "HIGH",
+    "time": "2024-04-15T14:00:00Z",
+    "api": "PutBucketPolicy",
+    "service": "S3",
+    "user": "dev-deploy",
+    "src_ip": "10.0.10.22",
+    "detail": "S3 bucket policy modified \u2014 PutBucketPolicy called by dev-deploy from 10.0.10.22",
+    "params": {
+      "bucketName": "secure-vpc-cloudtrail-us-east-1"
+    }
+  },
+  {
+    "type": "ROOT_USAGE",
+    "severity": "CRITICAL",
+    "time": "2024-04-15T11:00:00Z",
+    "api": "ConsoleLogin",
+    "src_ip": "203.0.113.50",
+    "detail": "Root account used for ConsoleLogin from 203.0.113.50"
+  },
+  {
+    "type": "AUTH_SPIKE",
+    "severity": "HIGH",
+    "src_ip": "45.33.32.156",
+    "count": 3,
+    "detail": "Failed authentication spike: 3 failures from 45.33.32.156"
+  },
+  {
+    "type": "EXTERNAL_HIGH_RISK_API",
+    "severity": "CRITICAL",
+    "time": "2024-04-15T10:12:00Z",
+    "api": "StopLogging",
+    "src_ip": "185.220.101.47",
+    "detail": "High-risk API called from external IP: StopLogging from 185.220.101.47"
+  },
+  {
+    "type": "EXTERNAL_HIGH_RISK_API",
+    "severity": "CRITICAL",
+    "time": "2024-04-15T10:13:30Z",
+    "api": "CreateUser",
+    "src_ip": "185.220.101.47",
+    "detail": "High-risk API called from external IP: CreateUser from 185.220.101.47"
+  },
+  {
+    "type": "EXTERNAL_HIGH_RISK_API",
+    "severity": "CRITICAL",
+    "time": "2024-04-15T10:14:00Z",
+    "api": "AttachUserPolicy",
+    "src_ip": "185.220.101.47",
+    "detail": "High-risk API called from external IP: AttachUserPolicy from 185.220.101.47"
+  },
+  {
+    "type": "EXTERNAL_HIGH_RISK_API",
+    "severity": "CRITICAL",
+    "time": "2024-04-15T10:15:00Z",
+    "api": "AuthorizeSecurityGroupIngress",
+    "src_ip": "185.220.101.47",
+    "detail": "High-risk API called from external IP: AuthorizeSecurityGroupIngress from 185.220.101.47"
+  },
+  {
+    "type": "EXTERNAL_HIGH_RISK_API",
+    "severity": "CRITICAL",
+    "time": "2024-04-15T11:00:00Z",
+    "api": "ConsoleLogin",
+    "src_ip": "203.0.113.50",
+    "detail": "High-risk API called from external IP: ConsoleLogin from 203.0.113.50"
+  },
+  {
+    "type": "EXTERNAL_HIGH_RISK_API",
+    "severity": "CRITICAL",
+    "time": "2024-04-15T12:00:00Z",
+    "api": "ConsoleLogin",
+    "src_ip": "45.33.32.156",
+    "detail": "High-risk API called from external IP: ConsoleLogin from 45.33.32.156"
+  },
+  {
+    "type": "EXTERNAL_HIGH_RISK_API",
+    "severity": "CRITICAL",
+    "time": "2024-04-15T12:00:15Z",
+    "api": "ConsoleLogin",
+    "src_ip": "45.33.32.156",
+    "detail": "High-risk API called from external IP: ConsoleLogin from 45.33.32.156"
+  },
+  {
+    "type": "EXTERNAL_HIGH_RISK_API",
+    "severity": "CRITICAL",
+    "time": "2024-04-15T12:00:30Z",
+    "api": "ConsoleLogin",
+    "src_ip": "45.33.32.156",
+    "detail": "High-risk API called from external IP: ConsoleLogin from 45.33.32.156"
+  }
+]

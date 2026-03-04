@@ -1,0 +1,506 @@
+[
+  {
+    "type": "PORT_SCAN",
+    "severity": "HIGH",
+    "src": "185.220.101.47",
+    "detail": "Port scan detected: 14 unique ports probed from 185.220.101.47",
+    "ports": [
+      22,
+      80,
+      443,
+      445,
+      1433,
+      3306,
+      3389,
+      5432,
+      6379,
+      8080,
+      8443,
+      9200,
+      11211,
+      27017
+    ]
+  },
+  {
+    "type": "REJECT_SPIKE",
+    "severity": "MEDIUM",
+    "src": "45.33.32.156",
+    "detail": "Rejected traffic spike: 45 REJECT actions from 45.33.32.156"
+  },
+  {
+    "type": "LARGE_TRANSFER",
+    "severity": "HIGH",
+    "src": "10.0.10.22",
+    "dst": "52.44.12.100",
+    "bytes": 145000000,
+    "detail": "Large transfer: 145,000,000 bytes from 10.0.10.22 \u2192 52.44.12.100"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "185.220.101.47",
+    "dst": "10.0.1.15",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (185.220.101.47 \u2192 10.0.1.15) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "185.220.101.47",
+    "dst": "10.0.1.15",
+    "port": 3389,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 3389 (185.220.101.47 \u2192 10.0.1.15) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "185.220.101.47",
+    "dst": "10.0.1.15",
+    "port": 3306,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 3306 (185.220.101.47 \u2192 10.0.1.15) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "185.220.101.47",
+    "dst": "10.0.1.15",
+    "port": 5432,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 5432 (185.220.101.47 \u2192 10.0.1.15) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "185.220.101.47",
+    "dst": "10.0.1.15",
+    "port": 1433,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 1433 (185.220.101.47 \u2192 10.0.1.15) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "185.220.101.47",
+    "dst": "10.0.1.15",
+    "port": 27017,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 27017 (185.220.101.47 \u2192 10.0.1.15) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "185.220.101.47",
+    "dst": "10.0.1.15",
+    "port": 6379,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 6379 (185.220.101.47 \u2192 10.0.1.15) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  },
+  {
+    "type": "SENSITIVE_PORT",
+    "severity": "HIGH",
+    "src": "45.33.32.156",
+    "dst": "10.0.1.20",
+    "port": 22,
+    "action": "REJECT",
+    "detail": "External access attempt to sensitive port 22 (45.33.32.156 \u2192 10.0.1.20) [REJECT]"
+  }
+]

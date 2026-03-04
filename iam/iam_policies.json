@@ -1,0 +1,283 @@
+{
+  "_comment": "IAM Least-Privilege Policies — AWS Secure Network Architecture",
+  "_author": "Bilal Ansari",
+  "_project": "AWS Secure Network Architecture — April 2024",
+  "_description": "Scoped IAM policies for each role in the architecture. Each policy grants only the minimum permissions required for the role's function.",
+
+  "roles": [
+
+    {
+      "role_name": "secure-vpc-app-server-role",
+      "description": "EC2 app servers — read secrets, write logs, pull from ECR",
+      "trust_policy": {
+        "Version": "2012-10-17",
+        "Statement": [{
+          "Effect": "Allow",
+          "Principal": { "Service": "ec2.amazonaws.com" },
+          "Action": "sts:AssumeRole"
+        }]
+      },
+      "policies": [
+        {
+          "policy_name": "secure-vpc-app-secrets",
+          "description": "Read-only access to specific Secrets Manager secrets",
+          "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "ReadAppSecrets",
+                "Effect": "Allow",
+                "Action": [
+                  "secretsmanager:GetSecretValue",
+                  "secretsmanager:DescribeSecret"
+                ],
+                "Resource": "arn:aws:secretsmanager:us-east-1:*:secret:secure-vpc/app/*",
+                "Condition": {
+                  "StringEquals": {
+                    "aws:RequestedRegion": "us-east-1"
+                  }
+                }
+              },
+              {
+                "Sid": "DenyAllOtherSecrets",
+                "Effect": "Deny",
+                "Action": "secretsmanager:*",
+                "Resource": "*",
+                "Condition": {
+                  "StringNotLike": {
+                    "secretsmanager:SecretId": "arn:aws:secretsmanager:us-east-1:*:secret:secure-vpc/app/*"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "policy_name": "secure-vpc-app-logging",
+          "description": "Write logs to CloudWatch — app log group only",
+          "policy": {
+            "Version": "2012-10-17",
+            "Statement": [{
+              "Sid": "WriteAppLogs",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogStream",
+                "logs:PutLogEvents",
+                "logs:DescribeLogStreams"
+              ],
+              "Resource": "arn:aws:logs:us-east-1:*:log-group:/secure-vpc/app/*"
+            }]
+          }
+        },
+        {
+          "policy_name": "secure-vpc-app-ecr",
+          "description": "Pull images from ECR — read-only",
+          "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "ECRAuth",
+                "Effect": "Allow",
+                "Action": "ecr:GetAuthorizationToken",
+                "Resource": "*"
+              },
+              {
+                "Sid": "ECRPull",
+                "Effect": "Allow",
+                "Action": [
+                  "ecr:GetDownloadUrlForLayer",
+                  "ecr:BatchGetImage",
+                  "ecr:BatchCheckLayerAvailability"
+                ],
+                "Resource": "arn:aws:ecr:us-east-1:*:repository/secure-vpc/*"
+              }
+            ]
+          }
+        }
+      ]
+    },
+
+    {
+      "role_name": "secure-vpc-bastion-role",
+      "description": "Bastion host — SSM Session Manager only, no SSH keys",
+      "trust_policy": {
+        "Version": "2012-10-17",
+        "Statement": [{
+          "Effect": "Allow",
+          "Principal": { "Service": "ec2.amazonaws.com" },
+          "Action": "sts:AssumeRole"
+        }]
+      },
+      "policies": [
+        {
+          "policy_name": "secure-vpc-bastion-ssm",
+          "description": "SSM Session Manager for bastion access — no S3 or other permissions",
+          "policy": {
+            "Version": "2012-10-17",
+            "Statement": [{
+              "Sid": "SSMSessionManager",
+              "Effect": "Allow",
+              "Action": [
+                "ssm:UpdateInstanceInformation",
+                "ssmmessages:CreateControlChannel",
+                "ssmmessages:CreateDataChannel",
+                "ssmmessages:OpenControlChannel",
+                "ssmmessages:OpenDataChannel"
+              ],
+              "Resource": "*"
+            }]
+          }
+        }
+      ]
+    },
+
+    {
+      "role_name": "secure-vpc-flow-logs-role",
+      "description": "VPC Flow Logs — write to CloudWatch only",
+      "trust_policy": {
+        "Version": "2012-10-17",
+        "Statement": [{
+          "Effect": "Allow",
+          "Principal": { "Service": "vpc-flow-logs.amazonaws.com" },
+          "Action": "sts:AssumeRole"
+        }]
+      },
+      "policies": [
+        {
+          "policy_name": "secure-vpc-flow-logs-cw",
+          "description": "Write VPC flow logs to CloudWatch — scoped to specific log group",
+          "policy": {
+            "Version": "2012-10-17",
+            "Statement": [{
+              "Sid": "WriteFlowLogs",
+              "Effect": "Allow",
+              "Action": [
+                "logs:CreateLogGroup",
+                "logs:CreateLogStream",
+                "logs:PutLogEvents",
+                "logs:DescribeLogGroups",
+                "logs:DescribeLogStreams"
+              ],
+              "Resource": "arn:aws:logs:*:*:log-group:/aws/vpc/flow-logs/secure-vpc*"
+            }]
+          }
+        }
+      ]
+    },
+
+    {
+      "role_name": "secure-vpc-cloudtrail-role",
+      "description": "CloudTrail — write logs to S3 only",
+      "trust_policy": {
+        "Version": "2012-10-17",
+        "Statement": [{
+          "Effect": "Allow",
+          "Principal": { "Service": "cloudtrail.amazonaws.com" },
+          "Action": "sts:AssumeRole"
+        }]
+      },
+      "policies": [
+        {
+          "policy_name": "secure-vpc-cloudtrail-s3",
+          "description": "Write CloudTrail logs to S3 — specific bucket only",
+          "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "AclCheck",
+                "Effect": "Allow",
+                "Action": "s3:GetBucketAcl",
+                "Resource": "arn:aws:s3:::secure-vpc-cloudtrail-*"
+              },
+              {
+                "Sid": "WriteLogs",
+                "Effect": "Allow",
+                "Action": "s3:PutObject",
+                "Resource": "arn:aws:s3:::secure-vpc-cloudtrail-*/AWSLogs/*",
+                "Condition": {
+                  "StringEquals": {
+                    "s3:x-amz-acl": "bucket-owner-full-control"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+
+    {
+      "role_name": "secure-vpc-security-auditor",
+      "description": "Read-only security auditor — no write permissions anywhere",
+      "trust_policy": {
+        "Version": "2012-10-17",
+        "Statement": [{
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::*:root"
+          },
+          "Action": "sts:AssumeRole",
+          "Condition": {
+            "Bool": {
+              "aws:MultiFactorAuthPresent": "true"
+            }
+          }
+        }]
+      },
+      "policies": [
+        {
+          "policy_name": "secure-vpc-auditor-readonly",
+          "description": "Read security-relevant services — MFA required to assume role",
+          "policy": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "SecurityReadOnly",
+                "Effect": "Allow",
+                "Action": [
+                  "cloudtrail:GetTrail",
+                  "cloudtrail:GetTrailStatus",
+                  "cloudtrail:LookupEvents",
+                  "cloudtrail:ListTrails",
+                  "config:Describe*",
+                  "config:Get*",
+                  "config:List*",
+                  "guardduty:Get*",
+                  "guardduty:List*",
+                  "securityhub:Get*",
+                  "securityhub:List*",
+                  "iam:Get*",
+                  "iam:List*",
+                  "ec2:Describe*",
+                  "vpc:Describe*",
+                  "logs:Describe*",
+                  "logs:FilterLogEvents",
+                  "logs:GetLogEvents"
+                ],
+                "Resource": "*"
+              },
+              {
+                "Sid": "DenyAllWrites",
+                "Effect": "Deny",
+                "Action": [
+                  "iam:Create*",
+                  "iam:Delete*",
+                  "iam:Put*",
+                  "iam:Update*",
+                  "iam:Attach*",
+                  "iam:Detach*",
+                  "ec2:Create*",
+                  "ec2:Delete*",
+                  "ec2:Modify*",
+                  "s3:Put*",
+                  "s3:Delete*"
+                ],
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+# CloudTrail Monitoring Queries
+# Author: Bilal Ansari
+# Project: AWS Secure Network Architecture — April 2024
+#
+# CloudWatch Logs Insights queries for CloudTrail analysis.
+# Log group: aws-cloudtrail-logs-<account>-<trail>
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── 1. Root Account Usage ─────────────────────────────────────────────────────
+# Any use of the root account should be investigated immediately.
+
+fields @timestamp, eventName, sourceIPAddress, userAgent
+| filter userIdentity.type = "Root"
+| sort @timestamp desc
+| limit 50
+
+
+# ── 2. IAM Privilege Escalation Activity ──────────────────────────────────────
+# Detects creation of users, keys, and policy attachments — common escalation path.
+
+fields @timestamp, eventName, userIdentity.userName, sourceIPAddress, requestParameters
+| filter eventSource = "iam.amazonaws.com"
+  and eventName in [
+    "CreateUser", "CreateAccessKey", "AttachUserPolicy",
+    "AttachRolePolicy", "PutUserPolicy", "PutRolePolicy",
+    "CreateLoginProfile", "UpdateAssumeRolePolicy",
+    "AddUserToGroup", "CreateGroup"
+  ]
+| sort @timestamp desc
+| limit 100
+
+
+# ── 3. CloudTrail Tampering ───────────────────────────────────────────────────
+# An attacker covering their tracks will try to disable or delete CloudTrail.
+
+fields @timestamp, eventName, userIdentity.userName, sourceIPAddress
+| filter eventSource = "cloudtrail.amazonaws.com"
+  and eventName in ["StopLogging", "DeleteTrail", "UpdateTrail", "PutEventSelectors"]
+| sort @timestamp desc
+| limit 50
+
+
+# ── 4. Security Group Changes ─────────────────────────────────────────────────
+# Track all modifications to security groups — especially inbound rules.
+
+fields @timestamp, eventName, userIdentity.userName, sourceIPAddress,
+       requestParameters.groupId, requestParameters.fromPort, requestParameters.toPort,
+       requestParameters.cidrIp
+| filter eventSource = "ec2.amazonaws.com"
+  and eventName in [
+    "AuthorizeSecurityGroupIngress", "AuthorizeSecurityGroupEgress",
+    "RevokeSecurityGroupIngress", "CreateSecurityGroup", "DeleteSecurityGroup"
+  ]
+| sort @timestamp desc
+| limit 100
+
+
+# ── 5. API Calls from External IPs ────────────────────────────────────────────
+# High-risk API calls should only originate from known internal IPs.
+# Adjust the IP range to match your corporate CIDR.
+
+fields @timestamp, eventName, userIdentity.userName, sourceIPAddress, errorCode
+| filter not sourceIPAddress like /^10\./
+  and not sourceIPAddress like /^172\.(1[6-9]|2[0-9]|3[0-1])\./
+  and not sourceIPAddress like /^192\.168\./
+  and not sourceIPAddress = "aws-internal"
+  and eventName in [
+    "CreateUser", "AttachUserPolicy", "StopLogging", "DeleteTrail",
+    "AuthorizeSecurityGroupIngress", "PutBucketPolicy", "DeleteBucket"
+  ]
+| sort @timestamp desc
+| limit 100
+
+
+# ── 6. Failed Authentication Attempts ─────────────────────────────────────────
+# Brute-force or credential stuffing against the AWS console.
+
+fields @timestamp, eventName, userIdentity.userName, sourceIPAddress, errorMessage
+| filter eventName = "ConsoleLogin"
+  and errorCode = "Failed authentication"
+| stats count(*) as failures by sourceIPAddress, userIdentity.userName
+| sort failures desc
+| limit 50
+
+
+# ── 7. S3 Bucket Policy / ACL Changes ─────────────────────────────────────────
+# Any change to bucket policies could expose data publicly.
+
+fields @timestamp, eventName, userIdentity.userName, sourceIPAddress,
+       requestParameters.bucketName
+| filter eventSource = "s3.amazonaws.com"
+  and eventName in [
+    "PutBucketPolicy", "DeleteBucketPolicy",
+    "PutBucketAcl", "PutPublicAccessBlock"
+  ]
+| sort @timestamp desc
+| limit 50
+
+
+# ── 8. Unusual Cross-Region API Calls ─────────────────────────────────────────
+# Activity in unexpected regions may indicate account compromise.
+
+fields @timestamp, awsRegion, eventName, userIdentity.userName, sourceIPAddress
+| filter awsRegion not in ["us-east-1", "us-east-2"]
+  and eventName not in ["DescribeRegions", "ListBuckets", "GetCallerIdentity"]
+| sort @timestamp desc
+| limit 100
+
+
+# ── 9. Assumed Role Activity ──────────────────────────────────────────────────
+# Track lateral movement via role assumption — especially from unexpected sources.
+
+fields @timestamp, eventName, userIdentity.arn, requestParameters.roleArn,
+       sourceIPAddress
+| filter eventName = "AssumeRole"
+  and not sourceIPAddress like /^10\./
+| sort @timestamp desc
+| limit 50
+
+
+# ── 10. API Error Spike ────────────────────────────────────────────────────────
+# A spike in AccessDenied errors may indicate reconnaissance or a confused attacker.
+
+fields @timestamp, eventName, userIdentity.userName, sourceIPAddress, errorCode
+| filter errorCode in ["AccessDenied", "UnauthorizedOperation"]
+| stats count(*) as denied_count by userIdentity.userName, sourceIPAddress
+| sort denied_count desc
+| limit 50
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CLOUDWATCH METRIC FILTERS
+# Create these as metric filters on the CloudTrail log group,
+# then attach CloudWatch Alarms → SNS → email/PagerDuty
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Root account usage alarm
+# Filter pattern:
+{ ($.userIdentity.type = "Root") && ($.userIdentity.invokedBy NOT EXISTS) && ($.eventType != "AwsServiceEvent") }
+
+# CloudTrail disabled alarm
+# Filter pattern:
+{ ($.eventName = StopLogging) || ($.eventName = DeleteTrail) || ($.eventName = UpdateTrail) }
+
+# Security group change alarm
+# Filter pattern:
+{ ($.eventName = AuthorizeSecurityGroupIngress) || ($.eventName = AuthorizeSecurityGroupEgress) || ($.eventName = RevokeSecurityGroupIngress) || ($.eventName = CreateSecurityGroup) || ($.eventName = DeleteSecurityGroup) }
+
+# IAM policy change alarm
+# Filter pattern:
+{ ($.eventName = CreateUser) || ($.eventName = AttachUserPolicy) || ($.eventName = PutUserPolicy) || ($.eventName = CreateAccessKey) }
+
+# S3 bucket policy change alarm
+# Filter pattern:
+{ ($.eventName = PutBucketPolicy) || ($.eventName = DeleteBucketPolicy) || ($.eventName = PutBucketAcl) }
